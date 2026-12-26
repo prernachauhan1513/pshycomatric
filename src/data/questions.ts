@@ -1,0 +1,247 @@
+import { Question, TraitKey } from '../types/assessment';
+
+export interface TraitMeta {
+  key: TraitKey;
+  name: string;
+  nameHi: string;
+  shortLabel: string;
+  shortLabelHi: string;
+  color: string;
+  description: string;
+  descriptionHi: string;
+}
+
+export const TRAIT_META: Record<TraitKey, TraitMeta> = {
+  R: {
+    key: 'R',
+    name: 'Realistic',
+    nameHi: 'यथार्थवादी (Realistic)',
+    shortLabel: 'Builders & Makers',
+    shortLabelHi: 'निर्माता और तकनीकी',
+    color: '#0ea5e9',
+    description: 'Hands-on problem solving, engineering, tools, systems, and tangible outcomes.',
+    descriptionHi: 'व्यावहारिक समस्या-समाधान, इंजीनियरिंग, उपकरण, सिस्टम और ठोस परिणाम।',
+  },
+  I: {
+    key: 'I',
+    name: 'Investigative',
+    nameHi: 'खोजपूर्ण (Investigative)',
+    shortLabel: 'Thinkers & Analysts',
+    shortLabelHi: 'विचारक और विश्लेषक',
+    color: '#3b66f5',
+    description: 'Deep curiosity, scientific inquiry, logic, research, and pattern discovery.',
+    descriptionHi: 'गहरी जिज्ञासा, वैज्ञानिक जांच, तर्क, शोध और पैटर्न की समझ।',
+  },
+  A: {
+    key: 'A',
+    name: 'Artistic',
+    nameHi: 'कलात्मक (Artistic)',
+    shortLabel: 'Creators & Designers',
+    shortLabelHi: 'रचनात्मक और डिज़ाइनर',
+    color: '#8b5cf6',
+    description: 'Original expression, visual storytelling, design thinking, and creative autonomy.',
+    descriptionHi: 'मौलिक अभिव्यक्ति, विज़ुअल स्टोरीटेलिंग, डिज़ाइन थिंकिंग और रचनात्मक स्वतंत्रता।',
+  },
+  S: {
+    key: 'S',
+    name: 'Social',
+    nameHi: 'सामाजिक (Social)',
+    shortLabel: 'Helpers & Mentors',
+    shortLabelHi: 'सहायक और मार्गदर्शक',
+    color: '#10b981',
+    description: 'Empathy, teaching, collaboration, healthcare, and improving people’s lives.',
+    descriptionHi: 'सहानुभूति, शिक्षण, सहयोग, स्वास्थ्य सेवा और लोगों के जीवन को बेहतर बनाना।',
+  },
+  E: {
+    key: 'E',
+    name: 'Enterprising',
+    nameHi: 'उद्यमी (Enterprising)',
+    shortLabel: 'Leaders & Strategists',
+    shortLabelHi: 'नेतृत्व और रणनीतिकार',
+    color: '#f59e0b',
+    description: 'Initiative, persuasion, entrepreneurship, decision-making, and driving impact.',
+    descriptionHi: 'पहल, संवाद कौशल, उद्यमिता, निर्णय क्षमता और प्रभावशाली नेतृत्व।',
+  },
+  C: {
+    key: 'C',
+    name: 'Conventional',
+    nameHi: 'व्यवस्थित (Conventional)',
+    shortLabel: 'Organizers & Planners',
+    shortLabelHi: 'संगठक और योजनाकार',
+    color: '#64748b',
+    description: 'Precision, structured workflows, data accuracy, finance, and reliable execution.',
+    descriptionHi: 'सटीकता, व्यवस्थित कार्यप्रणाली, डेटा शुद्धता, वित्त और विश्वसनीय निष्पादन।',
+  },
+};
+
+export const LIKERT_OPTIONS = [
+  { value: 1, label: 'Strongly Disagree', labelHi: 'पूर्णतः असहमत', short: '1' },
+  { value: 2, label: 'Disagree', labelHi: 'असहमत', short: '2' },
+  { value: 3, label: 'Neutral', labelHi: 'तटस्थ', short: '3' },
+  { value: 4, label: 'Agree', labelHi: 'सहमत', short: '4' },
+  { value: 5, label: 'Strongly Agree', labelHi: 'पूर्णतः सहमत', short: '5' },
+] as const;
+
+// 20 balanced questions across the 6 RIASEC traits (R:3, I:4, A:3, S:3, E:4, C:3)
+export const QUESTIONS: Question[] = [
+  {
+    id: 1,
+    trait: 'I',
+    context: 'Problem Solving',
+    contextHi: 'समस्या समाधान',
+    text: 'I enjoy digging into complex puzzles or science concepts until I understand how they actually work.',
+    textHi: 'मुझे जटिल पहेलियों या विज्ञान के सिद्धांतों की गहराई में जाना पसंद है, जब तक कि मैं यह न समझ लूँ कि वे वास्तव में कैसे काम करते हैं।',
+  },
+  {
+    id: 2,
+    trait: 'R',
+    context: 'Hands-on Building',
+    contextHi: 'व्यावहारिक निर्माण',
+    text: 'I prefer building, fixing, or experimenting with real tools, hardware, or prototypes over just reading theory.',
+    textHi: 'केवल सिद्धांत पढ़ने के बजाय मुझे वास्तविक उपकरणों, हार्डवेयर या प्रोटोटाइप के साथ कुछ बनाना, ठीक करना या प्रयोग करना अधिक पसंद है।',
+  },
+  {
+    id: 3,
+    trait: 'A',
+    context: 'Creative Expression',
+    contextHi: 'रचनात्मक अभिव्यक्ति',
+    text: 'I feel energized when designing visuals, writing stories, or reimagining how something looks and feels.',
+    textHi: 'डिज़ाइन तैयार करते समय, कहानियाँ लिखते समय या किसी चीज़ के रूप-रंग की नई कल्पना करते समय मुझे ऊर्जा महसूस होती है।',
+  },
+  {
+    id: 4,
+    trait: 'S',
+    context: 'People & Impact',
+    contextHi: 'लोग और सामाजिक प्रभाव',
+    text: 'Friends often come to me for advice, and I genuinely enjoy helping others learn or feel supported.',
+    textHi: 'दोस्त अक्सर मुझसे सलाह लेने आते हैं, और मुझे दूसरों को सीखने या सहयोग देने में सचमुच आनंद आता है।',
+  },
+  {
+    id: 5,
+    trait: 'E',
+    context: 'Leadership & Initiative',
+    contextHi: 'नेतृत्व और पहल',
+    text: 'In group projects, I naturally step up to organize the team, pitch ideas, and keep momentum moving.',
+    textHi: 'समूह प्रोजेक्ट्स में मैं स्वाभाविक रूप से टीम को संगठित करने, विचार रखने और काम को आगे बढ़ाने की पहल करता/करती हूँ।',
+  },
+  {
+    id: 6,
+    trait: 'C',
+    context: 'Structure & Precision',
+    contextHi: 'व्यवस्था और सटीकता',
+    text: 'I like working with clear systems, checklists, spreadsheets, or step-by-step plans where accuracy matters.',
+    textHi: 'मुझे स्पष्ट सिस्टम, चेकलिस्ट, स्प्रेडशीट या चरणबद्ध योजनाओं के साथ काम करना पसंद है जहाँ सटीकता मायने रखती है।',
+  },
+  {
+    id: 7,
+    trait: 'I',
+    context: 'Research & Data',
+    contextHi: 'शोध और डेटा',
+    text: 'When I hear a surprising claim, my first instinct is to check the evidence, numbers, or logic behind it.',
+    textHi: 'जब मैं कोई चौंकाने वाला दावा सुनता/सुनती हूँ, तो मेरी पहली प्रवृत्ति उसके पीछे के प्रमाण, आँकड़े या तर्क की जाँच करने की होती है।',
+  },
+  {
+    id: 8,
+    trait: 'A',
+    context: 'Originality',
+    contextHi: 'मौलिकता',
+    text: 'I get restless with rigid templates and prefer open-ended assignments where I can invent my own approach.',
+    textHi: 'मैं तयशुदा साँचों से ऊब जाता/जाती हूँ और ऐसे खुले प्रोजेक्ट्स पसंद करता/करती हूँ जिनमें मैं अपना नया तरीका अपना सकूँ।',
+  },
+  {
+    id: 9,
+    trait: 'R',
+    context: 'Applied Mechanics',
+    contextHi: 'व्यावहारिक तकनीक',
+    text: 'Understanding how machines, circuits, software systems, or physical structures operate excites me.',
+    textHi: 'मशीनें, सर्किट, सॉफ़्टवेयर सिस्टम या भौतिक संरचनाएँ कैसे काम करती हैं, यह समझना मुझे उत्साहित करता है।',
+  },
+  {
+    id: 10,
+    trait: 'S',
+    context: 'Collaboration',
+    contextHi: 'सहयोग',
+    text: 'I do my best work when collaborating closely with people rather than working alone all day.',
+    textHi: 'पूरा दिन अकेले काम करने के बजाय लोगों के साथ मिलकर काम करते समय मैं अपना सर्वश्रेष्ठ प्रदर्शन करता/करती हूँ।',
+  },
+  {
+    id: 11,
+    trait: 'E',
+    context: 'Strategy & Persuasion',
+    contextHi: 'रणनीति और संवाद',
+    text: 'I enjoy debating ideas, negotiating outcomes, or figuring out how to turn a project into a real venture.',
+    textHi: 'मुझे विचारों पर बहस करना, समझौते तय करना या किसी प्रोजेक्ट को वास्तविक उद्यम में बदलने का तरीका सोचना अच्छा लगता है।',
+  },
+  {
+    id: 12,
+    trait: 'C',
+    context: 'Order & Reliability',
+    contextHi: 'नियम और विश्वसनीयता',
+    text: 'Spotting small errors in calculations, schedules, or documents comes naturally to me.',
+    textHi: 'गणनाओं, समय-सारणी या दस्तावेज़ों में छोटी-छोटी गलतियाँ पकड़ना मेरे लिए स्वाभाविक है।',
+  },
+  {
+    id: 13,
+    trait: 'I',
+    context: 'Analytical Depth',
+    contextHi: 'विश्लेषणात्मक गहराई',
+    text: 'I enjoy subjects that require logical deduction, coding, experiments, or quantitative reasoning.',
+    textHi: 'मुझे वे विषय पसंद हैं जिनमें तार्किक निष्कर्ष, कोडिंग, प्रयोग या मात्रात्मक तर्क की आवश्यकता होती है।',
+  },
+  {
+    id: 14,
+    trait: 'R',
+    context: 'Practical Execution',
+    contextHi: 'ठोस परिणाम',
+    text: 'I like projects where I can see a concrete, working result at the end of the day.',
+    textHi: 'मुझे ऐसे प्रोजेक्ट्स पसंद हैं जिनमें दिन के अंत में मैं एक ठोस, काम करता हुआ परिणाम देख सकूँ।',
+  },
+  {
+    id: 15,
+    trait: 'A',
+    context: 'Aesthetics & Media',
+    contextHi: 'सौंदर्य और मीडिया',
+    text: 'I notice details in music, film, architecture, or digital interfaces that most people overlook.',
+    textHi: 'मैं संगीत, फिल्म, वास्तुकला या डिजिटल इंटरफ़ेस की उन बारीकियों पर ध्यान देता/देती हूँ जिन्हें ज़्यादातर लोग अनदेखा कर देते हैं।',
+  },
+  {
+    id: 16,
+    trait: 'S',
+    context: 'Community & Care',
+    contextHi: 'सेवा और देखभाल',
+    text: 'A career where I directly improve people’s health, education, or well-being sounds deeply fulfilling.',
+    textHi: 'ऐसा करियर जहाँ मैं सीधे लोगों के स्वास्थ्य, शिक्षा या भलाई में सुधार कर सकूँ, मुझे बहुत संतोषजनक लगता है।',
+  },
+  {
+    id: 17,
+    trait: 'E',
+    context: 'Goal Orientation',
+    contextHi: 'लक्ष्य उन्मुखता',
+    text: 'Setting ambitious targets and taking calculated risks to achieve them motivates me.',
+    textHi: 'महत्वाकांक्षी लक्ष्य तय करना और उन्हें पाने के लिए सोच-समझकर जोखिम उठाना मुझे प्रेरित करता है।',
+  },
+  {
+    id: 18,
+    trait: 'C',
+    context: 'Process & Finance',
+    contextHi: 'प्रक्रिया और वित्त',
+    text: 'Managing budgets, organizing records, or planning timelines gives me a sense of clarity and control.',
+    textHi: 'बजट संभालना, रिकॉर्ड व्यवस्थित करना या समय-सीमा की योजना बनाना मुझे स्पष्टता और नियंत्रण का अहसास देता है।',
+  },
+  {
+    id: 19,
+    trait: 'I',
+    context: 'Curiosity',
+    contextHi: 'जिज्ञासा',
+    text: 'I often explore topics beyond my school syllabus just because I want to know why things happen.',
+    textHi: 'मैं अक्सर अपने स्कूल के पाठ्यक्रम से बाहर के विषयों को भी इसलिए खोजता/खोजती हूँ क्योंकि मैं जानना चाहता/चाहती हूँ कि चीज़ें क्यों होती हैं।',
+  },
+  {
+    id: 20,
+    trait: 'E',
+    context: 'Influence & Ownership',
+    contextHi: 'प्रभाव और स्वामित्व',
+    text: 'I feel confident presenting my ideas in front of a class, panel, or audience.',
+    textHi: 'कक्षा, पैनल या दर्शकों के सामने अपने विचार प्रस्तुत करने में मुझे आत्मविश्वास महसूस होता है।',
+  },
+];
